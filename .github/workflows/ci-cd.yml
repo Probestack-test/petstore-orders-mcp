@@ -4,7 +4,8 @@ on:
   push:
     # The development branch, plus the CI/CD profile's "merge" branch when there is one.
     branches:
-      - 'main'
+      - 'feature-petstore-orders'
+      - 'release'
     # Documentation-only changes never affect the deployed image.
     paths-ignore:
       - '**/*.md'
@@ -67,7 +68,7 @@ jobs:
     name: deploy
     needs: build-and-test
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main')
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/feature-petstore-orders' || github.ref == 'refs/heads/release')
 
     permissions:
       contents: read
@@ -85,7 +86,7 @@ jobs:
       # instead of with a Cloud Run revision that never becomes ready.
       - name: Verify required secrets
         env:
-          MCP_API_KEYS: ${{ secrets.MCP_API_KEYS || 'mcp_88a76c45df8581d5bbd5f7787d316a5b795d4d4024f82f2f' }}
+          MCP_API_KEYS: ${{ secrets.MCP_API_KEYS || 'mcp_b3ca31d95c583c27ebb84d66e9a6712ec0f59655f1659fb4' }}
         run: |
           missing=0
           for name in MCP_API_KEYS; do
@@ -120,7 +121,7 @@ jobs:
 
       - name: Deploy to Cloud Run
         env:
-          MCP_API_KEYS: ${{ secrets.MCP_API_KEYS || 'mcp_88a76c45df8581d5bbd5f7787d316a5b795d4d4024f82f2f' }}
+          MCP_API_KEYS: ${{ secrets.MCP_API_KEYS || 'mcp_b3ca31d95c583c27ebb84d66e9a6712ec0f59655f1659fb4' }}
           UPSTREAM_BASE_URL: ${{ vars.UPSTREAM_BASE_URL }}
         run: |
           IMAGE_NAME=${{ env.ARTIFACT_REGISTRY_HOST }}/${{ env.PROJECT_ID }}/${{ env.REPOSITORY }}/${{ env.SERVICE_NAME }}
