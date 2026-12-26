@@ -1,0 +1,50 @@
+{
+  "tools" : [ {
+    "name" : "list_pets",
+    "description" : "List pets",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : { },
+      "additionalProperties" : true
+    },
+    "http" : {
+      "method" : "GET",
+      "path" : "/v1/pets",
+      "pathParams" : [ ],
+      "query" : [ ],
+      "headers" : [ ],
+      "bodyArg" : null
+    }
+  }, {
+    "name" : "create_pet",
+    "description" : "Create pet",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "body" : {
+          "type" : "object",
+          "properties" : {
+            "id" : {
+              "type" : "string"
+            },
+            "name" : {
+              "type" : "string"
+            }
+          },
+          "required" : [ "id", "name" ],
+          "description" : "Request body"
+        }
+      },
+      "required" : [ "body" ],
+      "additionalProperties" : true
+    },
+    "http" : {
+      "method" : "POST",
+      "path" : "/v1/pets",
+      "pathParams" : [ ],
+      "query" : [ ],
+      "headers" : [ ],
+      "bodyArg" : "body"
+    }
+  } ]
+}

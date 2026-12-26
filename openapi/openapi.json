@@ -1,0 +1,117 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "title" : "Petstore",
+    "version" : "1.0.0"
+  },
+  "servers" : [ {
+    "url" : "https://api.example.com"
+  } ],
+  "paths" : {
+    "/v1/pets" : {
+      "get" : {
+        "summary" : "List pets",
+        "operationId" : "listPets",
+        "security" : [ {
+          "oauth2" : [ "read:pets" ]
+        }, {
+          "apiKey" : [ ]
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "A list of pets",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Pet"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "summary" : "Create pet",
+        "operationId" : "createPet",
+        "security" : [ {
+          "oauth2" : [ "write:pets" ]
+        }, {
+          "apiKey" : [ ]
+        } ],
+        "requestBody" : {
+          "required" : true,
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Pet"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Pet created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Pet"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "Pet" : {
+        "type" : "object",
+        "required" : [ "id", "name" ],
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "oauth2" : {
+        "type" : "oauth2",
+        "flows" : {
+          "clientCredentials" : {
+            "tokenUrl" : "https://api.example.com/oauth/token",
+            "scopes" : {
+              "read:pets" : "Read pets",
+              "write:pets" : "Create and modify pets"
+            }
+          },
+          "authorizationCode" : {
+            "authorizationUrl" : "https://api.example.com/oauth/authorize",
+            "tokenUrl" : "https://api.example.com/oauth/token",
+            "scopes" : {
+              "read:pets" : "Read pets",
+              "write:pets" : "Create and modify pets"
+            }
+          }
+        }
+      },
+      "apiKey" : {
+        "type" : "apiKey",
+        "in" : "header",
+        "name" : "X-API-Key"
+      },
+      "bearerAuth" : {
+        "type" : "http",
+        "scheme" : "bearer",
+        "bearerFormat" : "JWT"
+      }
+    }
+  }
+}
