@@ -61,7 +61,7 @@ Request bodies are sent as JSON. Path, query and header parameters are arguments
 
 ## Deployment
 
-Pushing to `main` builds, tests and deploys the server to Cloud Run.
+Pushing to `feature-petstore-orders` or `release` builds, tests and deploys the server to Cloud Run.
 
 The credentials the server accepts (`MCP_API_KEYS`) start as values generated for this bundle: the deploy workflow uses them, and so does the Postman collection, so the first deploy needs no setup. For real use, add a repository **secret** of the same name (it always takes precedence) and stop using the generated value.
 
