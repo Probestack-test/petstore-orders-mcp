@@ -85,7 +85,7 @@ jobs:
       # instead of with a Cloud Run revision that never becomes ready.
       - name: Verify required secrets
         env:
-          MCP_API_KEYS: ${{ secrets.MCP_API_KEYS || 'mcp_3eccca1186c97889f494fdabff5df478d8915c919e91edbe' }}
+          MCP_API_KEYS: ${{ secrets.MCP_API_KEYS || 'mcp_88a76c45df8581d5bbd5f7787d316a5b795d4d4024f82f2f' }}
         run: |
           missing=0
           for name in MCP_API_KEYS; do
@@ -120,7 +120,7 @@ jobs:
 
       - name: Deploy to Cloud Run
         env:
-          MCP_API_KEYS: ${{ secrets.MCP_API_KEYS || 'mcp_3eccca1186c97889f494fdabff5df478d8915c919e91edbe' }}
+          MCP_API_KEYS: ${{ secrets.MCP_API_KEYS || 'mcp_88a76c45df8581d5bbd5f7787d316a5b795d4d4024f82f2f' }}
           UPSTREAM_BASE_URL: ${{ vars.UPSTREAM_BASE_URL }}
         run: |
           IMAGE_NAME=${{ env.ARTIFACT_REGISTRY_HOST }}/${{ env.PROJECT_ID }}/${{ env.REPOSITORY }}/${{ env.SERVICE_NAME }}
